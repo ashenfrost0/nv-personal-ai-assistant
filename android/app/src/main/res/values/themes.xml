@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NV" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nv_bg</item>
+        <item name="android:statusBarColor">@color/nv_bg</item>
+        <item name="android:navigationBarColor">@color/nv_bg</item>
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+N-V personal AI assistant - backup copied 27 Oct 2026
+=====================================================
+
+What is here
+  nv\          the assistant's code (Python)
+  config\      settings (settings.yaml)
+  data\        your memory (memory.db), voice profile, paired phone, logs  -- personal, keep this drive safe
+  models\      voices, speaker-ID, vision and phone models
+  android\     phone app source; ready-to-install app:
+               android\app\build\outputs\apk\debug\app-debug.apk
+  PROGRESS.md  full project notes, CLAUDE.md project rules
+
+Not copied (rebuilt on the new PC)
+  .venv        Python environment (only works in its original folder)
+  Ollama brain model  ->  install Ollama, then:  ollama pull qwen3:4b-instruct-2507-q4_K_M
+                                                 ollama pull nomic-embed-text
+  Whisper speech model downloads itself on first start.
+
+Set up on a Windows PC
+  1. Copy this folder to the PC (e.g. Downloads\NISH).
+  2. Install Python 3.11 and Ollama.
+  3. In the folder:   py -3.11 -m venv .venv
+                      .venv\Scripts\pip install -r requirements.txt
+  4. Start:           .venv\Scripts\python -m nv.supervisor

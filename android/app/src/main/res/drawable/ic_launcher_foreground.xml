@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- N-V monkey glyph: wireframe head, ears, round glasses -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFA78BFA" android:strokeWidth="2.6" android:fillColor="#00000000"
+        android:pathData="M54,32 a22,22 0 1,0 0.01,0 z" />
+    <path android:strokeColor="#FFA78BFA" android:strokeWidth="2.4" android:fillColor="#00000000"
+        android:pathData="M30,52 a7,8 0 1,0 0.01,0 z M78,52 a7,8 0 1,0 0.01,0 z" />
+    <path android:strokeColor="#FF22D3EE" android:strokeWidth="2.4" android:fillColor="#00000000"
+        android:pathData="M47,50 a6,6 0 1,0 0.01,0 z M61,50 a6,6 0 1,0 0.01,0 z M50,50 L58,50" />
+    <path android:strokeColor="#FFFF96C8" android:strokeWidth="2.2" android:fillColor="#00000000"
+        android:pathData="M48,63 Q54,68 60,63" />
+    <path android:strokeColor="#55A78BFA" android:strokeWidth="1" android:fillColor="#00000000"
+        android:pathData="M33,54 Q54,62 75,54 M36,44 Q54,50 72,44" />
+</vector>

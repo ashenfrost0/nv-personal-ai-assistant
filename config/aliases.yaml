@@ -1,0 +1,40 @@
+# Spoken name → app. `match` is matched against Start Menu / Store app names,
+# `exe` is used when the app isn't in the Start Menu, `process` is used to close it.
+apps:
+  chrome:        {match: Google Chrome, exe: chrome.exe, process: [chrome.exe], say: Chrome}
+  google chrome: {match: Google Chrome, exe: chrome.exe, process: [chrome.exe], say: Chrome}
+  edge:          {match: Microsoft Edge, exe: msedge.exe, process: [msedge.exe], say: Edge}
+  firefox:       {match: Firefox, exe: firefox.exe, process: [firefox.exe], say: Firefox}
+  vs code:       {match: Visual Studio Code, exe: code, process: [Code.exe], say: VS Code}
+  vscode:        {match: Visual Studio Code, exe: code, process: [Code.exe], say: VS Code}
+  code:          {match: Visual Studio Code, exe: code, process: [Code.exe], say: VS Code}
+  visual studio code: {match: Visual Studio Code, exe: code, process: [Code.exe], say: VS Code}
+  spotify:       {match: Spotify, uri: "spotify:", process: [Spotify.exe], say: Spotify}
+  notepad:       {exe: notepad.exe, process: [notepad.exe, Notepad.exe], say: Notepad}
+  calculator:    {match: Calculator, uri: "calculator:", process: [CalculatorApp.exe, Calculator.exe], say: Calculator}
+  calc:          {match: Calculator, uri: "calculator:", process: [CalculatorApp.exe, Calculator.exe], say: Calculator}
+  file explorer: {exe: explorer.exe, process: [], say: File Explorer}
+  explorer:      {exe: explorer.exe, process: [], say: File Explorer}
+  files:         {exe: explorer.exe, process: [], say: File Explorer}
+  settings:      {uri: "ms-settings:", process: [SystemSettings.exe], say: Settings}
+  task manager:  {exe: taskmgr.exe, process: [Taskmgr.exe], say: Task Manager}
+  terminal:      {match: Terminal, exe: wt.exe, process: [WindowsTerminal.exe], say: Terminal}
+  cmd:           {exe: cmd.exe, process: [cmd.exe], say: Command Prompt}
+  powershell:    {exe: powershell.exe, process: [powershell.exe], say: PowerShell}
+  whatsapp:      {match: WhatsApp, process: [WhatsApp.exe, WhatsApp.Root.exe], say: WhatsApp}
+  discord:       {match: Discord, process: [Discord.exe], say: Discord}
+  telegram:      {match: Telegram, process: [Telegram.exe], say: Telegram}
+  word:          {match: Word, exe: winword.exe, process: [WINWORD.EXE], say: Word}
+  excel:         {match: Excel, exe: excel.exe, process: [EXCEL.EXE], say: Excel}
+  powerpoint:    {match: PowerPoint, exe: powerpnt.exe, process: [POWERPNT.EXE], say: PowerPoint}
+  paint:         {match: Paint, exe: mspaint.exe, process: [mspaint.exe], say: Paint}
+  camera:        {uri: "microsoft.windows.camera:", process: [WindowsCamera.exe], say: Camera}
+  store:         {uri: "ms-windows-store:", process: [WinStore.App.exe], say: the Store}
+  youtube:       {url: "https://www.youtube.com", say: YouTube}
+  gmail:         {url: "https://mail.google.com", say: Gmail}
+  github:        {url: "https://github.com", say: GitHub}
+  chatgpt:       {url: "https://chatgpt.com", say: ChatGPT}
+
+# Folders N-V can find by nickname ("open my EEE project").
+folders: {}
+#  eee project: C:/Users/aakas/Documents/EEE

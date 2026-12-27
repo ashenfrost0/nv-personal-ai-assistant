@@ -1,0 +1,23 @@
+# N-V — all free/open-source, no API keys required
+httpx
+pydantic
+jsonschema
+pyyaml
+python-dotenv
+rich
+rapidfuzz
+# Windows control
+psutil
+pycaw
+comtypes
+pyperclip
+pynput
+mss
+pillow
+pywin32
+# Web (keyless)
+ddgs
+trafilatura
+# Tests
+pytest
+pytest-asyncio

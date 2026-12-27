@@ -1,0 +1,105 @@
+# N-V default settings. Do not put secrets here — use .env.
+# Runtime changes made from the UI are written to data/settings.override.yaml.
+
+assistant:
+  name: N-V
+  user_title: Boss            # used occasionally, not every line
+  boss_probability: 0.35      # chance a reply gets the title appended
+  timezone: local
+
+brain:
+  provider: ollama            # ollama | openai | gemini (the latter two are optional, need keys in .env)
+  model: qwen3:4b-instruct-2507-q4_K_M
+  fallback_model: qwen2.5:3b
+  expert_model: ''            # e.g. qwen2.5:7b for deeper technical answers (slower: doesn't fit 4GB VRAM, evicts the fast model)
+  expert_max_sentences: 4
+  ollama_url: http://127.0.0.1:11434
+  temperature: 0.3
+  num_ctx: 8192
+  num_gpu: 99                 # force all layers onto the RTX 2050 (auto-falls back if VRAM is short); null = Ollama decides
+  keep_alive: -1              # keep the brain resident in VRAM (no reload delays / eviction by other models)
+  max_tool_rounds: 8          # agent mode: one request can chain up to 8 tool steps
+  history_messages: 16        # messages of conversation history sent to the model
+  fast_intents: true          # common commands (pause, volume, open X, status…) skip the LLM entirely
+  direct_action_replies: true # SAFE action tools that succeed reply from template (skips 2nd LLM call → lower latency)
+  request_timeout: 120
+
+tools:
+  screenshot_dir: ~/Pictures/N-V
+  confirm_timeout_s: 60
+
+web:
+  max_results: 5
+  fetch_pages: 3              # top pages fetched concurrently for richer summaries
+  fetch_timeout_s: 1.5        # overall deadline; falls back to search snippets
+
+voice:
+  enabled: true
+  input_device: null          # null = system default mic · device index · "auto" = fall back to raw mic array if default is dead
+  stt_engine: faster-whisper  # faster-whisper | vosk
+  whisper_model: small.en     # on GPU (int8_float16) ≈0.3 s; falls back to base.en int8 on CPU (≈0.6 s)
+  whisper_beam_size: 2        # >1 = more accurate on accents, slightly slower
+  min_confidence: -0.85       # below this, commands are confirmed ("say that again?") instead of guessed
+  whisper_device: auto        # auto = GPU if CUDA libs + VRAM available, else CPU
+  whisper_compute_type: auto
+  vosk_model_path: models/vosk-model-small-en-us-0.15
+  vad_threshold: 0.5
+  silence_ms: 800             # end-of-utterance silence (longer = fewer cut-off commands)
+  listen_timeout_s: 6         # how long she waits for a command after "Yes, Boss?"
+  max_utterance_s: 15
+  push_to_talk_hotkey: ctrl+alt+n
+  barge_in: true
+  speaker_id: true            # after "learn my voice", only the owner's voice can trigger commands
+  speaker_threshold: 0.45     # higher = stricter (fewer false accepts, more "ignored you")
+  always_listen: true         # respond to clear requests/questions without the wake word (ignores chatter/TV)
+  followup_s: 8               # after each reply, keep listening this long for a follow-up (0 = off)
+
+wakeword:
+  enabled: true
+  models: [hey_jarvis]        # pretrained stand-in until a custom "hey_envy" model is trained (see docs/WAKEWORD.md)
+  custom_model_path: models/wakeword/hey_envy.onnx
+  threshold: 0.5
+  transcript_wake: true       # also wake when a spoken segment starts with "N-V" / "Hey N-V" (VAD-gated whisper)
+
+tts:
+  engine: piper
+  voice_model: models/piper/en_US-hfc_female-medium.onnx
+  length_scale: 0.82          # <1 = faster speech (0.82 ≈ brisk but clear)
+  sentence_silence: 0.06
+  volume: 1.0
+
+memory:
+  enabled: true
+  embeddings: true
+  embedding_model: nomic-embed-text   # via Ollama (local); falls back to keyword search if unavailable
+  max_recall: 5
+
+camera:
+  presence: false             # greet the owner when they come back to the laptop (webcam checks every few seconds)
+  lock_when_away: false       # also lock the laptop after you walk away
+  away_after_s: 180
+
+vision:
+  ocr_engine: rapidocr
+  vision_model: moondream     # optional local Ollama vision model; empty to disable
+  allow_external: false       # screen contents never leave the machine unless true AND a provider is configured
+
+server:
+  host: auto                  # auto = bind to 127.0.0.1 + LAN + Tailscale interfaces only (never 0.0.0.0)
+  lan: true                   # false = localhost only (phone then works only over USB via adb reverse)
+  port: 8765
+  heartbeat_s: 15
+  offline_after_s: 45
+  pairing_code_ttl_s: 300
+
+proactive:
+  enabled: true
+  min_interval_s: 120         # global rate limit between proactive messages
+  quiet_hours: ["23:30", "07:00"]
+  battery_low: {enabled: true, threshold: 20, critical: 10}
+  process_finished: {enabled: true, min_runtime_s: 120, watch: []}
+  download_finished: {enabled: true, folder: ~/Downloads}
+  reminders: {enabled: true}
+  device_presence: {enabled: true}
+  morning_summary: {enabled: false, time: "08:30"}
+  evening_summary: {enabled: false, time: "21:30"}
